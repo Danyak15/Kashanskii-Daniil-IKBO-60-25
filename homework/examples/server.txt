@@ -1,0 +1,14 @@
+#=
+Server configuration
+=#
+
+def PORT = 8080;
+
+def SERVER = {
+    host -> "localhost".
+    port -> ![PORT 1 +].
+    database -> {
+        name -> "mydb".
+        timeout -> 30.
+    }.
+};

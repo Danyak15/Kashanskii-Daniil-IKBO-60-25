@@ -1,0 +1,16 @@
+#=
+Game character configuration
+=#
+
+def START_HP = 100;
+def DAMAGE = 15;
+
+def PLAYER = {
+    nickname -> "Ranger".
+    hp -> ![START_HP DAMAGE -].
+    stats -> {
+        level -> 3.
+        score -> ![200 50 +].
+    }.
+    status -> !["ready" print()].
+};

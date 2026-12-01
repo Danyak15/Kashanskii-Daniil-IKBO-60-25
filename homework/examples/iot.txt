@@ -1,0 +1,15 @@
+#=
+ESP32 sensor configuration
+=#
+
+def SAMPLE_PERIOD = 1000;
+
+def SENSOR = {
+    platform -> "ESP32".
+    interval_ms -> ![SAMPLE_PERIOD 250 -].
+    sensor_id -> !["A" ord()].
+    alert -> {
+        led_pin -> 2.
+        threshold -> 1500.
+    }.
+};
