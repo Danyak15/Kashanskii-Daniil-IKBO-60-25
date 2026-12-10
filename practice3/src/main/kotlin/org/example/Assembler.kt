@@ -7,9 +7,9 @@ object Assembler {
     const val STORE_OPCODE = 57
     const val SQRT_OPCODE = 34
 
-    private const val MAX_CONSTANT = 4194303
-    private const val MAX_OFFSET = 8191
-    private const val MAX_ADDRESS = 2047
+    const val MAX_CONSTANT = 4194303
+    const val MAX_OFFSET = 8191
+    const val MAX_ADDRESS = 2047
 
     private const val COMMAND_WITH_ARGUMENT = 2
     private const val COMMAND_WITHOUT_ARGUMENT = 1

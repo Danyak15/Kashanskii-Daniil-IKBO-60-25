@@ -26,3 +26,8 @@ application {
 tasks.test {
     useJUnitPlatform()
 }
+
+tasks.register<JavaExec>("interpret") {
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("org.example.InterpreterMain")
+}
