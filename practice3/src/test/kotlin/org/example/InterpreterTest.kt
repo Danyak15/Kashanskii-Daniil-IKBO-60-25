@@ -46,6 +46,53 @@ class InterpreterTest {
         }
     }
 
+    @Test
+    fun calculatesSquareRoot() {
+        val lines = File("examples/sqrt.asm").readLines()
+        val interpreter = runProgram(lines)
+
+        assertEquals(
+            "address,value\n200,9\n",
+            interpreter.dump(200..200)
+        )
+    }
+
+    @Test
+    fun calculatesNonPerfectSquareRoot() {
+        val lines = listOf(
+            "PUSH 10",
+            "STORE 100",
+            "PUSH 100",
+            "SQRT",
+            "STORE 200"
+        )
+
+        val interpreter = runProgram(lines)
+
+        assertEquals(
+            "address,value\n200,3\n",
+            interpreter.dump(200..200)
+        )
+    }
+
+    @Test
+    fun calculatesSquareRootOfZero() {
+        val lines = listOf(
+            "PUSH 0",
+            "STORE 100",
+            "PUSH 100",
+            "SQRT",
+            "STORE 200"
+        )
+
+        val interpreter = runProgram(lines)
+
+        assertEquals(
+            "address,value\n200,0\n",
+            interpreter.dump(200..200)
+        )
+    }
+
     /** Ассемблирует и выполняет тестовую программу. */
     private fun runProgram(lines: List<String>): Interpreter {
         val program = Assembler.assemble(lines)

@@ -1,5 +1,7 @@
 package org.example
 
+import kotlin.math.sqrt
+
 /** Выполняет машинные команды учебной виртуальной машины. */
 class Interpreter(private val program: ByteArray) {
     private val memory = IntArray(MEMORY_SIZE)
@@ -37,7 +39,9 @@ class Interpreter(private val program: ByteArray) {
             }
 
             Assembler.SQRT_OPCODE -> {
-                error("SQRT is not implemented yet")
+                val address = pop()
+                val value = readMemory(address)
+                stack.addLast(sqrt(value.toDouble()).toInt())
             }
 
             else -> error("Unknown opcode: ${instruction.a}")
