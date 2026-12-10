@@ -6,7 +6,6 @@ import kotlin.test.assertFailsWith
 
 /** Проверяет трансляцию команд и обработку ошибок. */
 class AssemblerTest {
-
     @Test
     fun assemblesSpecification() {
         val lines = listOf(

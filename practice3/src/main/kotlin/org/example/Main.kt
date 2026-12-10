@@ -28,9 +28,18 @@ fun main(args: Array<String>) {
 
         val lines = File(inputPath).readLines(Charsets.UTF_8)
         val instructions = Assembler.assemble(lines)
+        val machineCode = instructions.map { MachineCodeEncoder.encode(it) }
+
+        File(outputPath).outputStream().use { output ->
+            machineCode.forEach { output.write(it) }
+        }
+
+        println("Assembled instructions: ${instructions.size}")
 
         if (testMode) {
-            instructions.forEach { println(it) }
+            machineCode.forEach { bytes ->
+                println(bytes.joinToString(", ") { "0x%02X".format(it) })
+            }
         }
     } catch (e: Exception) {
         System.err.println("Assembler error: ${e.message}")

@@ -2,10 +2,10 @@ package org.example
 
 /** Преобразует текстовые команды в промежуточное представление. */
 object Assembler {
-    private const val PUSH_OPCODE = 83
-    private const val LOAD_OPCODE = 117
-    private const val STORE_OPCODE = 57
-    private const val SQRT_OPCODE = 34
+    const val PUSH_OPCODE = 83
+    const val LOAD_OPCODE = 117
+    const val STORE_OPCODE = 57
+    const val SQRT_OPCODE = 34
 
     private const val MAX_CONSTANT = 4194303
     private const val MAX_OFFSET = 8191
