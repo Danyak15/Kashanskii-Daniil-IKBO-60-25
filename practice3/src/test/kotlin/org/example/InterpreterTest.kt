@@ -93,6 +93,45 @@ class InterpreterTest {
         )
     }
 
+    @Test
+    fun calculatesFirstVector() {
+        assertVector(
+            "tests/vector1.asm",
+            listOf(1, 2, 3, 4, 5, 6, 7, 8)
+        )
+    }
+
+    @Test
+    fun calculatesSecondVector() {
+        assertVector(
+            "tests/vector2.asm",
+            listOf(0, 9, 10, 11, 12, 13, 14, 15)
+        )
+    }
+
+    @Test
+    fun calculatesThirdVector() {
+        assertVector(
+            "tests/vector3.asm",
+            listOf(1, 1, 2, 2, 3, 3, 4, 8)
+        )
+    }
+
+    /** Проверяет результат вычислений над вектором. */
+    private fun assertVector(path: String, expected: List<Int>) {
+        val interpreter = runProgram(File(path).readLines())
+
+        val expectedDump = buildString {
+            appendLine("address,value")
+
+            expected.forEachIndexed { index, value ->
+                appendLine("${100 + index},$value")
+            }
+        }
+
+        assertEquals(expectedDump, interpreter.dump(100..107))
+    }
+
     /** Ассемблирует и выполняет тестовую программу. */
     private fun runProgram(lines: List<String>): Interpreter {
         val program = Assembler.assemble(lines)

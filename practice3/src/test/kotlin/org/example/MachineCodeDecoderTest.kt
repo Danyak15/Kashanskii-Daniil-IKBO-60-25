@@ -16,23 +16,23 @@ class MachineCodeDecoderTest {
         )
 
         assertEquals(
-            MachineCodeDecoder.decode(program, 0),
-            Instruction(83, 378)
+            Instruction(83, 378),
+            MachineCodeDecoder.decode(program, 0)
         )
 
         assertEquals(
-            MachineCodeDecoder.decode(program, 4),
-            Instruction(117, 300)
+            Instruction(117, 300),
+            MachineCodeDecoder.decode(program, 4)
         )
 
         assertEquals(
-            MachineCodeDecoder.decode(program, 7),
-            Instruction(57, 456)
+            Instruction(57, 456),
+            MachineCodeDecoder.decode(program, 7)
         )
 
         assertEquals(
-            MachineCodeDecoder.decode(program, 10),
-            Instruction(34)
+            Instruction(34),
+            MachineCodeDecoder.decode(program, 10)
         )
     }
 
@@ -43,8 +43,8 @@ class MachineCodeDecoderTest {
         )
 
         assertEquals(
-            MachineCodeDecoder.decode(program, 0),
-            Instruction(83, 379)
+            Instruction(83, 379),
+            MachineCodeDecoder.decode(program, 0)
         )
     }
 
